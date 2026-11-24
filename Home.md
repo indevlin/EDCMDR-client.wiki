@@ -1,105 +1,19 @@
-# EDCMDR client (Python)
+# EDCMDR client
 
-Publishes your Elite Dangerous commander to [ED Commanders](https://edcmdr.com).
-It reads your journals, keeps what you chose to share, and sends it, signed,
-to EDCMDR. It sits in the system tray: right-click for Pause, Resume, Stop,
-Push now, Settings and Exit.
+The EDCMDR client publishes your Elite Dangerous commander to
+[ED Commanders](https://edcmdr.com). It reads the journal the game writes on your computer and
+sends only the parts of your commander you choose, when you choose. It sits in your system tray.
 
-- **Nothing is sent until you switch it on**, section by section, each with an
-  optional delay (1 hour to 1 week) that EDCMDR enforces.
-- **Several commanders**, in one journal folder or several: each journal file
-  belongs to the commander named in its first lines.
-- **Your Frontier ID never appears on the site**; EDCMDR keeps only a keyed hash.
-- **Verify with Frontier** proves the commander is yours (a one-time sign-in on
-  Frontier's site; nothing is kept but the result).
-- **Portrait:** pick a screenshot of the Codex hub with your commander tile
-  highlighted; EDCMDR cuts the portrait out. Switching portrait sharing off
-  deletes it.
-- **Squadron tab**, shown only to a squadron's verified leader: home system,
-  power, supported factions, recruiting status and a tagline for the
-  squadron's page.
-- **Forget on EDCMDR** deletes everything the site holds for a commander.
+Nothing is sent until you switch it on. There are no accounts and no passwords.
 
-This branch is the Python build (PySide6). The `go` branch is the same
-client in Go; one of them becomes the client.
+- [[Getting started|Getting-Started]]: download, first run, finding your journals.
+- [[Sharing|Sharing]]: what each section shows on the site, delays, and forgetting.
+- [[Verify with Frontier|Verify-With-Frontier]]: prove the commander is yours.
+- [[Portraits|Portraits]]: your commander's picture from a Codex screenshot.
+- [[Squadron leaders|Squadron-Leaders]]: your squadron's page.
+- [[Integrations|Integrations]]: EDDN, Inara, EDSM, EDAstro and Frontier CAPI.
+- [[Troubleshooting|Troubleshooting]]
+- [[Release notes|Release-Notes]]
 
-## Integrations
-
-Optional, per commander, off by default (Settings → Integrations):
-
-- **EDSM**: your journal, sent under your EDSM account with your EDSM API key.
-- **EDAstro**: exploration and travel events, no account; fleet carrier events only if you tick them.
-
-Only events from play while the client runs are sent, straight from your computer to the service.
-EDDN, Inara and Frontier CAPI follow.
-
-## Run from source
-
-```sh
-python3 -m pip install -r requirements.txt
-python3 edcmdr_client.py            # tray (Settings opens by itself until something is shared)
-python3 edcmdr_client.py --settings # tray, with the settings window open
-python3 edcmdr_client.py --list     # commanders found in your journals
-python3 edcmdr_client.py --headless # no window, logs to the terminal
-```
-
-Journal folders are found automatically for Windows and Steam/Proton on
-Linux; add others in Settings → Commanders, or with `--journal DIR`.
-
-**Linux trays:** KDE, XFCE, Cinnamon and X11 trays (i3bar, polybar's tray)
-work as they are. GNOME needs the AppIndicator extension. With no tray at
-all, the settings window opens instead, and closing it exits.
-
-## Publishing needs an official build
-
-EDCMDR accepts pushes only from builds signed with a build key it lists. The
-key is not in this repository. Release builds get it from the
-`EDCMDR_BUILD_KEY` secret; local builds read `$EDCMDR_BUILD_KEY` or
-`~/.config/edcmdr/build.key`. A build without it runs and reads journals, and
-the server refuses what it sends.
-
-```sh
-python3 -m venv .venv && . .venv/bin/activate
-python3 -m pip install -r requirements-dev.txt
-python3 scripts/build.py --release  # dist/EDCMDR-<version>-<os>-<arch>
-```
-
-`--release` refuses to build without the build key and the pinned server key
-in `edcmdr/keys.py`. The version is `YYYYMMDD`: `$EDCMDR_VERSION`, else a
-`YYYYMMDD` tag on the commit being built, else the `version` file, else
-today's date (UTC). PyInstaller builds for the system it runs on; Windows and
-macOS binaries come from the Release workflow.
-
-## Releases
-
-Work lands on `dev`. A release writes the date to `version`, merges `dev` into
-`main`, tags `main` `YYYYMMDD` (annotated) and pushes the tag. The Release
-workflow checks the tag matches `version` and is on `main`, tests and builds
-Linux and Windows binaries and the macOS app (zipped), signs a SHA-256 manifest,
-and publishes the release with the notes under `## Released in YYYYMMDD` in
-`CHANGELOG.md`. Run it by hand from the Actions tab to build any branch without
-publishing. edcmdr.com mirrors the latest published release within the hour.
-README and CHANGELOG are copied to the GitHub wiki on every push to `main`.
-
-## Tests
-
-```sh
-python3 tests/test_client.py
-EDCMDR_SERVER_REPO=~/projects/indevlin/EDCMDR python3 tests/test_client.py   # plus end-to-end against the server
-```
-
-## Files
-
-    edcmdr_client.py     entry point
-    edcmdr/journal.py    discovery, commander routing, tailing
-    edcmdr/state.py      journal events → protocol categories
-    edcmdr/proto.py      signed pushes, signed-reply checks
-    edcmdr/uplink.py     the engine: sharing, debounce, retries
-    edcmdr/integrations.py  optional EDSM and EDAstro uploads
-    edcmdr/ui/           tray and settings window
-    protocol/v1/         spec.json, vendored from the EDCMDR server repo (protocol.lock)
-    scripts/build.py     one-file build with the build key injected
-
-## Licence
-
-MIT. See [LICENSE](https://github.com/indevlin/EDCMDR-client/blob/main/LICENSE).
+Already using [EDLD](https://github.com/indevlin/EDLD)? It publishes to ED Commanders too, with the
+same settings. You need EDLD or the EDCMDR client, not both.
