@@ -1,10 +1,13 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261207
+Last updated: 20261209
 
 ---
 
-## Unreleased
+## Released in 20261209
+
+### Changed: EDCMDR-core 20261209
+- Built on EDCMDR-core 20261209, which names the Copperhead (`mediumsmuggler01`) instead of "Mediumsmuggler01".
 
 ### Added: Squad Goals window
 - **Squad Goals…** in the tray menu, and in Settings › Commanders, opens a window for the commander picked at its top. **Events** shows each event that commander counts in, with its filters, days, time left, squadron total, prize pool and standings, the top ten with your own row; **Use invitation…** and **Update standings** are there too.
@@ -12,6 +15,10 @@ Last updated: 20261207
 - `--squad` starts the client with the window open.
 - Field help in the form is in each field's tooltip; the wiki's Squad Goals page has the rest.
 - Built on EDCMDR-core 20261208 (was 20261205), which keeps `webhook` in the events reply so the form can say a webhook is saved.
+
+### Changed: the version file is the build's version
+- `scripts/build.py` takes the version from `$EDCMDR_VERSION`, else the `version` file, and stops when neither is a `YYYYMMDD` date; a tag on `HEAD` and the build date are no longer used.
+- `.gitignore` covers more key material, logs and editor files.
 
 ## Released in 20261207
 
